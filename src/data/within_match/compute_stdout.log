@@ -1,0 +1,10 @@
+[Parallel(n_jobs=7)]: Using backend LokyBackend with 7 concurrent workers.
+[compute] 137 matches on 7 workers
+[Parallel(n_jobs=7)]: Done   4 tasks      | elapsed:   40.3s
+[Parallel(n_jobs=7)]: Done  58 tasks      | elapsed: 10.9min
+[Parallel(n_jobs=7)]: Done 137 out of 137 | elapsed: 72.1min finished
+status
+ok                135
+skipped_exists      1
+no_360              1
+[compute] done in 72.1 min

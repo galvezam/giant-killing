@@ -1,0 +1,839 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{threeparttable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+\graphicspath{{figures/}}
+
+\newcommand{\Vall}{V_{\mathrm{all}}}
+\newcommand{\Vcom}{V_{\mathrm{CoM}}}
+\newcommand{\Vdist}{V_{\mathrm{dist}}}
+\newcommand{\Vcd}{V_{\mathrm{clust,dist}}}
+\newcommand{\Vcv}{V_{\mathrm{clust,vel}}}
+\newcommand{\Vfast}{V_{\mathrm{fast}}}
+
+\journal{Sports Economics Review}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Giant Killing as a Natural Experiment in Asymmetric Competition:\\
+A Within-Match Causal Emergence Analysis}
+
+\author{Matthew Galvez}
+\address{Vanderbilt University}
+
+\begin{abstract}
+Upsets in which a much weaker team beats a much stronger one are the sporting
+analogue of an entrant defeating an incumbent. Strategy research on asymmetric
+competition predicts that such outcomes follow from a process: the
+challenger consolidates its structure while the incumbent fails to adapt. We
+test this process view inside 136 international and club matches (30 upsets,
+106 rank-matched controls, 405 goals). Tracking is reconstructed from StatsBomb 360
+broadcast freeze frames, and team coordination is measured every ten seconds with
+the information-theoretic causal-emergence coefficient $\Psi$. We first correct
+four defects in the reconstruction used by earlier work, which together more than
+doubled positional noise. The pre-registered consolidation signature is present: the
+underdog-minus-favourite emergence gap trends down during upsets and up during
+controls (Hedges' $g=-0.55$, permutation $p=0.008$). The result holds in 97 of 108
+specifications of the primary feature. It is, however, absent before the first goal.
+It halves and loses significance once score and possession are controlled on the
+composite feature. On team compactness, a component survives the controls but
+not the restriction to level scores. Consolidation is therefore something
+underdogs do once the contest has turned their way, not the strategy that turns it.
+Favourites do not disintegrate: holding the score fixed, their coordination rises
+in upsets. And coordination builds before favourites' goals but not before
+underdogs' goals. Giant killings look less like incumbent collapse than like
+entrants converting discrete opportunities and then defending the lead
+against a structurally intact rival.
+\end{abstract}
+
+\begin{keyword}
+asymmetric competition \sep causal emergence \sep giant killing \sep contest
+dynamics \sep football tracking data \sep within-match design
+\JEL C14 \sep D74 \sep L11 \sep M21 \sep Z21
+\end{keyword}
+
+\end{frontmatter}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+When Saudi Arabia beat Argentina 2--1 at the 2022 World Cup, the result was
+explained in the language commentators always reach for: the favourite was
+complacent, the underdog wanted it more, luck intervened. Strategy research has
+a more structured vocabulary for the same event. A resource-poor entrant beat an
+incumbent protected by mobility barriers \citep{cavesporter1977}. It did so,
+on the competitive-dynamics view, by acting in ways the incumbent was slow to
+perceive, poorly motivated to answer, or unable to counter
+\citep{chen1996,chenmiller2012,chenmiller2015}. That view makes a
+\emph{process} claim. Successful challengers do not merely end with more goals;
+they run a recognisable dynamic, consolidating their own structure while the
+incumbent's coordination erodes.
+
+Team sport is an unusually good place to test process claims about asymmetric
+competition \citep{kahn2000,szymanski2003}. Rivals are clearly identified,
+resource gaps are measurable before the contest, the contest is short and fully
+observed, and the outcome is unambiguous. What has been missing is a measure of
+coordination that is defined at the level of the team, can be computed
+continuously, and does not presuppose the tactical concepts it is meant to
+reveal. \citet{cheng2025} supply one. They apply the causal-emergence criterion of
+\citet{rosas2020} to player tracking data. It asks how much a team-level
+(macroscopic) description of play predicts the team's own near future beyond
+what individual players already predict. The coefficient, $\Psi$, is positive
+when coordination is synergistic and negative when it is redundant, that is
+when individual movements are so synchronised that each carries the same
+information. Using 34 J-League matches, \citet{cheng2025} show that $\Psi$
+tracks possession and that the attacking team's $\Psi$ rises in the minute before
+a shot.
+
+This paper adapts their within-match design to the giant-killing question. A
+between-match pilot on the same corpus compared average $\Psi$ in upsets and
+controls and found nothing. Fifty-four pre-specified tests were null and a
+classifier performed at chance. The one live result was dynamic: the
+underdog-minus-favourite emergence gap trended downward over upsets and upward
+over controls, which the pilot read as the underdog \emph{consolidating}
+structure. The research plan behind this paper makes that trajectory the object
+of interest. It sets out five hypotheses that map onto the asymmetric-competition
+literature: consolidation (H1), an earlier tipping point (H2), goal-anchored
+build-up (H3), disruption of the favourite (H4), and the spatial channel (H5).
+
+We make three contributions. The first is measurement. The reconstruction of
+tracking from StatsBomb 360 freeze frames used in the pilot contained four
+defects. Coordinates were left in the frame of whichever team performed each
+event, so a team's positions were reflected about the centre spot every time the
+acting team changed. Teammates were assigned through the possession team rather
+than the acting team. Freeze frames recorded at the same instant were pooled,
+duplicating players. And both candidate match clocks mis-handled half-time.
+Correcting them cuts frame-to-frame positional jitter from 19.6\,m to 8.0\,m. The
+corrected series reproduce the positional half of \citet{cheng2025}'s validation
+pattern, though not the clustering half.
+
+The second contribution is a test of the consolidation hypothesis that separates
+the strategy that produces an upset from the response to having produced it.
+The raw signature is clear and robust. The gap trends down in upsets and up in
+controls, with a moderate-to-large effect that holds across window lengths,
+estimator settings, slope summaries and outlier rules, and is extreme against a
+label-permutation placebo. It replicates the pilot's estimate on corrected data.
+But the signature is absent in the part of each match before the first goal,
+where the score is level by construction. On the pre-registered composite feature,
+it halves and loses significance once the contemporaneous score difference and
+possession are controlled. Only on team compactness does a component survive those
+controls, and that component too is absent at level scores. Dynamic contest theory
+predicts exactly this kind of state contingency \citep{lazearrosen1981,cabral2003}:
+a competitor that leads gains from reducing variance. Underdogs consolidate after
+the contest turns their way. The data give no support to consolidation as the
+mechanism by which they turn it. The power-trap hypothesis (H4) fares worse.
+Holding the score fixed, favourites in upsets become more coordinated, not less.
+
+The third contribution is evidence on \emph{how} underdogs score. Before
+favourites' goals, the scoring side's coordination builds over the preceding
+minute, extending \citet{cheng2025}'s shot result to goals. Before underdogs'
+goals, including the decisive goals of upsets, there is no build-up. Seen
+through the competitive-dynamics lens, favourites score by out-coordinating, and
+underdogs by converting discrete opportunities that require no sustained
+collective superiority. That is the ``selective attack'' pattern
+\citet{chenhambrick1995} documented for small firms.
+
+The paper proceeds as follows. Section~\ref{sec:theory} sets out the
+framework and hypotheses. Section~\ref{sec:data} describes the data, the
+corrected reconstruction and the emergence measure. Section~\ref{sec:strategy}
+presents the empirical strategy. Section~\ref{sec:results} reports results,
+Section~\ref{sec:robust} robustness, and Section~\ref{sec:discussion}
+interprets.
+
+% =====================================================================
+\section{Asymmetric competition and the dynamics of upsets}
+\label{sec:theory}
+
+\subsection{Mobility barriers and the AMC framework}
+
+\citet{cavesporter1977} distinguish entry barriers, which protect an industry,
+from mobility barriers, which protect strategic groups within it. Mobility
+barriers create durable asymmetries between incumbents and challengers that do
+not erode through ordinary competition. In elite football the analogue is
+obvious. Wage bills, squad depth and scouting networks separate a tournament
+favourite from a qualifier in a way that one match cannot change, and the
+asymmetry is visible in pre-match prices and ratings \citep{dobsongoddard2011}.
+
+The competitive-dynamics literature asks how challengers nonetheless win
+specific engagements. Its organising device is the awareness--motivation--capability
+(AMC) framework \citep{chen1996,chensutsai2007,chenmiller2012}. An incumbent
+responds to a rival's action only if it perceives it, has an incentive to
+respond, and can respond effectively. Small firms exploit this by acting with
+speed, stealth and selectivity \citep{chenhambrick1995}. Related ``judo''
+accounts emphasise turning the incumbent's own commitments against it
+\citep{yoffiekwak2001}.
+
+\subsection{From process claims to testable signatures}
+
+A football match is a long sequence of engagements with a fully observed state.
+Under the stated assumptions, the framework yields four within-match signatures,
+each mapped to a hypothesis of the research plan.
+
+\emph{H1 (Consolidation).} If successful challengers win by building a
+disciplined, hard-to-read structure, the underdog's coordination should become
+progressively more redundancy-dominated relative to the favourite's. Formally,
+the gap $g(\tau)=\Psi_{\mathrm{und}}(\tau)-\Psi_{\mathrm{fav}}(\tau)$ should trend
+downward over normalised match time $\tau$ in upsets and not in controls.
+
+\emph{H2 (Tipping point).} The gap should change regime, and earlier in upsets
+than in matches the favourite wins.
+
+\emph{H3 (Goal anchor).} Following \citet{cheng2025}, the scoring team's $\Psi$
+should rise and the conceding team's fall in the minute before a goal.
+
+\emph{H4 (Disruption, or the power trap).} If incumbents lose because their
+coordination disintegrates under an unexpected challenge, the favourite's own
+$\Psi$ should decline over an upset relative to controls.
+
+A fifth hypothesis concerns measurement. \emph{H5 (Spatial channel).} The pilot
+found that whole-minus-sum $\Psi$ on linear aggregates of player positions is
+dominated by definitional redundancy. Non-linear clustering features should
+therefore carry the stronger temporal signal.
+
+\subsection{A competing account: state-contingent strategy}
+
+Contest theory offers a different reading of any within-match trajectory.
+In dynamic contests, a competitor's optimal risk and effort depend on its
+current position. Leaders gain from reducing variance and trailing competitors
+from raising it \citep{lazearrosen1981,cabral2003}. Changes to football's points
+system have been shown to shift exactly these state-contingent incentives
+\citep{brocascarrillo2004,moschini2010}. On this account, coordination
+trajectories are \emph{endogenous to the scoreline}. An underdog that goes ahead
+consolidates because leading makes consolidation optimal, not because
+consolidation is how it got ahead. The two accounts agree on the raw trajectory
+and disagree once the state of the contest is held fixed, most sharply in the
+part of the match before anyone has scored. That contrast is the core of our
+empirical strategy.
+
+% =====================================================================
+\section{Data and measurement}
+\label{sec:data}
+
+\subsection{Sample}
+
+The sample is the 136-match corpus of the pilot study: every match in the
+StatsBomb open-data repository \citep[now distributed by Hudl;][]{statsbomb}
+that carries 360 freeze frames and appears on the pilot's upset or control list
+(Table~\ref{tab:sample}). Upsets are matches in which the pre-match underdog won
+and a weighted mismatch score exceeded 0.65. The score combines Elo difference
+with home advantage (weight 0.40), log squad-value ratio (0.25), recent form
+(0.20), pre-match expected-goals gap (0.10) and a tenure proxy (0.05). Controls
+are rank-matched fixtures between teams of similar asymmetry in which the
+favourite did not lose. The lists are taken unchanged from the pilot, so this
+paper re-examines the same matches with a different design. The African Cup of
+Nations 2023, which is flagged as 360-enabled in the repository catalogue, has
+no 360 files and contributes nothing. Twelve matches contain a red card.
+Following \citet{cheng2025}, we exclude every window after the first dismissal,
+for both teams.
+
+\begin{table}[t]\centering\small
+\caption{Sample composition.}\label{tab:sample}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+Competition & Matches & Upsets & Goals \\
+\midrule
+FIFA World Cup 2022 & 40 & 11 & 117\\
+FIFA Women's World Cup 2023 & 37 & 8 & 111\\
+UEFA Euro 2024 & 24 & 6 & 66\\
+UEFA Women's Euro 2022 & 12 & 1 & 37\\
+UEFA Women's Euro 2025 & 10 & 2 & 37\\
+UEFA Euro 2020 & 7 & 1 & 19\\
+Bundesliga 2023/24 & 3 & 0 & 11\\
+La Liga 2020/21 & 3 & 1 & 7\\
+\midrule
+Total & 136 & 30 & 405\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Goals include own goals. About 380 goals occur late enough in a period to
+support a full 60-second anchored trajectory (Section~\ref{sec:res-rq3}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Reconstructing tracking from broadcast freeze frames}
+\label{sec:recon}
+
+StatsBomb 360 records, for each on-ball event, the locations of all players
+visible in the broadcast frame, without identities. Frames arrive roughly every
+two seconds and show on average about eight outfield players per team (range
+6.8--8.7 across matches). We reconstruct a 1\,Hz trajectory for ten outfield
+``slots'' per team in five steps.
+
+\emph{Fixed coordinate frame.} StatsBomb expresses every event location,
+including the freeze frame attached to it, from the perspective of the team
+performing the event, which always attacks left to right. We map every location
+into the home team's frame, $(x,y)\mapsto(120-x,\,80-y)$, whenever the acting
+team is the away team.
+
+\emph{Team assignment.} The \texttt{teammate} flag refers to the \emph{actor}
+of the event. We assign teams relative to the actor, not the possession team.
+
+\emph{One frame per instant.} Several events often share a timestamp (a pass and
+its receipt, for example), each with its own freeze frame of the same instant.
+For each team and instant we keep the single frame that shows the most of that
+team's players.
+
+\emph{Period-aware clock.} Each period is reconstructed on its own grid from the
+event \texttt{timestamp}, which restarts at zero each period, and no analysis
+window crosses a period boundary. Elapsed match time concatenates periods 1--4
+(extra time included, shoot-outs excluded).
+
+\emph{Slot linking and interpolation.} Visible outfielders are linked to ten
+persistent slots by Hungarian assignment on distance to each slot's last
+observed position. This is the assignment step of \citet{penn2023} without their
+ARMAX predictor. A visible player farther than 25\,m from every occupied slot
+opens a new one. Each slot is linearly interpolated on the 1\,Hz grid within the
+period, and velocities are first differences.
+
+Table~\ref{tab:audit} quantifies what these steps change relative to the pilot
+reconstruction. The pilot left coordinates in the acting team's frame, assigned
+teams through the possession team, pooled all frames within each whole second,
+and used a clock under which second-half events either jumped 45 minutes forward
+(``legacy'') or overlapped first-half stoppage time (``corrected''). The acting
+and possession teams differ in 17.8\% of frames. Most frames share their
+timestamp with at least one other frame. Mean absolute frame-to-frame movement of
+a team's visible centroid falls from 19.6\,m to 8.0\,m.
+
+\begin{table}[t]\centering\small
+\caption{Reconstruction audit: pilot conventions vs.\ corrected (136 matches).}\label{tab:audit}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+ & Mean & Median & Range\\
+\midrule
+Frames with acting team $\neq$ possession team (\%) & 17.8 & 17.1 & 0.0--30.1\\
+Centroid jitter, pilot conventions (m) & 19.6 & 19.3 & 10.5--30.9\\
+Centroid jitter, corrected (m) & 8.0 & 7.9 & 4.5--12.0\\
+Half-time overlap under ``corrected'' clock (s) & 218 & 184 & 4--843\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Jitter is the mean absolute change in the mean $x$-coordinate of a team's
+visible outfielders between consecutive frames no more than 3\,s apart, one frame
+per instant. Some residual jitter is genuine motion and changes in the visible
+subset.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Causal emergence}
+
+For a team with micro state $X_t=(X^1_t,\dots,X^{10}_t)$, the players'
+positions, and a macro feature $V_t=f(X_t)$, the practical criterion of
+\citet{rosas2020} at order one is
+\begin{equation}\label{eq:psi}
+\Psi_{t,t+1}(V)=I(V_t;V_{t+1})-\sum_{i=1}^{10} I(X^i_t;V_{t+1}).
+\end{equation}
+$\Psi>0$ is sufficient for causal emergence: the whole predicts its own future
+beyond the sum of its parts. Negative values indicate redundancy. We follow
+\citet{cheng2025} and the pilot in using four macro features: the centre of mass
+$\Vcom$; the mean distance to the pitch centre $\Vdist$; and the Onnela weighted
+clustering coefficients \citep{onnela2005} on inverse-distance weights ($\Vcd$)
+and on velocity-similarity weights $w_{uv}=S_uS_v(\cos\Delta\theta_{uv}+1)$
+($\Vcv$). We add two composites, $\Vall$ (all four jointly, the pre-registered
+primary) and $\Vfast=(\Vcom,\Vdist)$. Mutual information is estimated with the
+KSG estimator \citep{kraskov2004}, $k=4$, on 60-second windows (59 paired
+samples) after within-window standardisation. The production grid advances in
+10-second steps, giving 78,713 underdog--favourite window pairs (median 582 per
+match). 97.4\% of windows have a full complement of ten slots.
+
+As in the pilot, $\Psi$ levels sit deep in redundancy (mean $\Psi(\Vall)=-10.8$
+nats, SD 3.0), and positive values are essentially absent except on $\Vcv$
+(3.7\% of windows). The within-match design is chosen precisely because this
+floor is common to both teams in a window and differences out of $g$.
+
+\subsection{Validation against Cheng et al.}
+
+Table~\ref{tab:valid} correlates the match-level difference in mean $\Psi$
+between the two teams with the difference in possession share, the analysis
+behind \citet{cheng2025}'s headline result. For the positional features the
+corrected reconstruction reproduces their result: $\Vdist$ $R=0.69$ against
+their $0.79$, and $\Vcom$ $0.54$ against $0.74$. Within matches, too, windows in
+which a team holds the ball more are windows of higher $\Psi$ on these features.
+The clustering features do not replicate. Velocity clustering correlates
+positively with possession ($R=0.37$; theirs $0.06$), and inverse-distance
+clustering negatively ($-0.21$; theirs $0.58$). Clustering coefficients are
+non-linear in pairwise distances and velocities, and therefore the most exposed
+to reconstruction error from anonymous, interpolated off-camera players. We
+treat results on $\Vcv$ and $\Vcd$ as less reliable than those on the positional
+features, a point that matters for H5.
+
+\begin{table}[t]\centering\small
+\caption{Validation: $\Psi$ differential vs.\ possession differential (136 matches).}\label{tab:valid}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+Feature & $R$ (this paper) & $p$ & $R$ (Cheng et al.) & within-match $\bar r$\\
+\midrule
+$\Vdist$ & 0.689 & $<10^{-19}$ & 0.79 & 0.074\\
+$\Vcom$  & 0.539 & $<10^{-10}$ & 0.74 & 0.068\\
+$\Vcd$   & $-0.209$ & 0.015 & 0.58 & $-0.036$\\
+$\Vcv$   & 0.369 & $<10^{-5}$ & 0.06 & 0.008\\
+$\Vfast$ & 0.643 & $<10^{-16}$ & -- & 0.078\\
+$\Vall$  & 0.434 & $<10^{-6}$  & -- & 0.034\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Between-match: Pearson correlation of (underdog $-$ favourite) mean $\Psi$
+with (underdog $-$ favourite) possession share. Within-match $\bar r$: mean over
+team-matches of the window-level correlation of $\Psi$ with the team's possession
+share in that window (all non-zero except $\Vcv$ at $p<0.001$, Wilcoxon).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =====================================================================
+\section{Empirical strategy}
+\label{sec:strategy}
+
+\subsection{What a within-match design identifies}
+
+The research plan describes upsets as a natural experiment, on the assumption
+that, conditional on pre-match mismatch, whether an upset occurs is as good as
+random with respect to unobserved strategy. Within-match variation removes
+everything constant within a match, including team quality, competition, referee
+and weather. Two caveats shape our specifications. First, the \emph{contrast}
+between upsets and controls is still a between-match contrast in trajectories.
+Second, and more fundamentally, upsets are defined by their outcome. Any upset
+contains a path on which the underdog scores and eventually leads, so a raw
+difference in trajectories mixes the strategy that produced the upset with the
+strategic response to having produced it (Section~2.3). We therefore report
+every trajectory contrast three ways. The first is raw. The second adds the
+contemporaneous score difference and possession share as within-match controls.
+The third uses only windows before the first goal, where the score is level by
+construction and no response to the scoreline is possible.
+
+\subsection{RQ1: gap trajectory}
+
+For match $m$ and window $w$ ending at normalised time $\tau_{mw}$, let
+$g_{mw}=\Psi^{\mathrm{und}}_{mw}-\Psi^{\mathrm{fav}}_{mw}$. The primary
+statistic, as pre-specified, is the per-match OLS slope $\hat\beta_m$ from
+$g_{mw}=\alpha_m+\beta_m\tau_{mw}+\varepsilon_{mw}$ on $\Vall$. We test
+$\bar\beta_{\mathrm{upset}}=\bar\beta_{\mathrm{control}}$ by permuting whole-match
+labels (20,000 draws), which preserves within-match autocorrelation. The
+regression counterparts are
+\begin{equation}\label{eq:fe}
+g_{mw}=\alpha_m+\beta_1\tau_{mw}+\beta_2(\mathrm{Upset}_m\times\tau_{mw})
++\gamma_1\,\mathrm{GD}_{mw}+\gamma_2\,\mathrm{Poss}_{mw}+\varepsilon_{mw},
+\end{equation}
+estimated with match fixed effects and match-clustered standard errors (the
+within estimator), and as linear mixed models with match random intercepts and
+slopes. $\mathrm{GD}_{mw}$ is the underdog's goal difference at the start of the
+window, and $\mathrm{Poss}_{mw}$ the underdog-minus-favourite possession share in
+the window.
+
+\subsection{RQ2--RQ5}
+
+\emph{Tipping point.} For each match we locate the single change point
+$\tau^*_m$ in the mean of $g$ by binary segmentation with an $L_2$ cost
+\citep{killick2012}, minimum segment twelve windows. We compare its timing and
+the direction and size of the shift between groups. For upsets, we relate it to
+the timing of the decisive goal, defined as the winner's
+$(n_{\mathrm{loser}}+1)$-th goal.
+
+\emph{Goal-anchored dynamics.} For each goal we compute $\Psi$ for both teams on
+the 61 windows ending $0,1,\dots,60$ seconds before the goal. This is
+\citet{cheng2025}'s design with goals in place of shots. We regress $\Psi$ on
+time (in minutes) within each trajectory. Each goal is paired with three random
+trajectories from the same half that end at least 120 seconds from any goal.
+The statistic is the pre-goal slope minus the mean baseline slope, averaged
+within match and tested by match-level sign-flip permutation.
+
+\emph{Disruption.} We fit Equation~\eqref{eq:fe} with the favourite's own $\Psi$
+as outcome, and the underdog's for decomposition. We also compute the
+informational coefficient of correlation \citep{linfoot1957}
+$\mathrm{dc}_{ic}=1-e^{-2I(V^{\mathrm{und}};V^{\mathrm{fav}})}$ between the two
+teams' macro states in each window.
+
+\emph{Spatial signature.} We repeat the RQ1 and favourite-trend contrasts for
+each of the six features, with Benjamini--Hochberg control across features
+\citep{bh1995}. We compare mean $|g|$ for non-linear against linear features with
+a match bootstrap. Finally, we train a random forest on 30 match-level trajectory
+summaries (slopes and means of the gap, the two teams' $\Psi$, and
+$\mathrm{dc}_{ic}$, for each feature), evaluated by stratified five-fold
+cross-validation and a 200-draw permutation null.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: consolidation is real, and it follows the score}
+\label{sec:res-rq1}
+
+Figure~\ref{fig:gap} shows the decile-averaged gap and the per-match slopes. The
+pre-registered signature is present. The mean slope of the gap is $-0.26$ nats
+per match in upsets [95\% CI $-0.58,\ 0.04$] and $+0.20$ in controls
+[$0.04,\ 0.35$]. The difference ($-0.46$) is a moderate-to-large effect (Hedges'
+$g=-0.55$, two-sided permutation $p=0.008$; Table~\ref{tab:rq1}). It is
+essentially unchanged with Theil--Sen slopes, with a late-minus-early contrast,
+in regulation time only, and without red-card matches, and is weaker with
+coordinate-level micro variables ($p=0.07$). It replicates, on the corrected
+reconstruction, the pilot's estimate ($g=-0.47$, $p=0.024$).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig1_gap_trajectory}
+\caption{Emergence gap $g=\Psi_{\mathrm{und}}-\Psi_{\mathrm{fav}}$ on $\Vall$.
+(a) Mean over matches of decile means, with 95\% intervals. (b) Per-match OLS
+slopes of $g$ on $\tau$, with group means and 95\% intervals.}\label{fig:gap}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{RQ1: upset--control contrast in the gap trend ($\Vall$).}\label{tab:rq1}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+Specification & Diff. & $g$ & $p_{\text{perm}}$ & $N_u/N_c$\\
+\midrule
+\multicolumn{5}{l}{\emph{Per-match slopes, permutation over match labels}}\\
+Primary: OLS slope & $-0.457$ & $-0.55$ & 0.008 & 30/106\\
+Theil--Sen slope & $-0.440$ & $-0.55$ & 0.008 & 30/106\\
+Late minus early third & $-0.352$ & $-0.69$ & 0.002 & 29/102\\
+Regulation periods only & $-0.440$ & $-0.53$ & 0.011 & 30/106\\
+Coordinate micro variables & $-0.499$ & $-0.37$ & 0.068 & 30/106\\
+Excluding red-card matches & $-0.567$ & $-0.78$ & 0.001 & 27/97\\
+Pre-first-goal windows & $\phantom{-}0.641$ & $\phantom{-}0.26$ & 0.379 & 15/52\\
+\midrule
+\multicolumn{5}{l}{\emph{Window-level models: coefficient on Upset $\times\ \tau$ (SE)}}\\
+Mixed, random intercept + slope & \multicolumn{3}{r}{$-0.504$ (0.149), $p<0.001$} & \\
+Mixed, + score diff.\ + possession & \multicolumn{3}{r}{$-0.190$ (0.151), $p=0.210$} & \\
+Match FE, clustered & \multicolumn{3}{r}{$-0.517$ (0.169), $p=0.002$} & \\
+Match FE, + score diff.\ only & \multicolumn{3}{r}{$-0.315$ (0.177), $p=0.074$} & \\
+Match FE, + score diff.\ + possession & \multicolumn{3}{r}{$-0.237$ (0.171), $p=0.165$} & \\
+Match FE, pre-first-goal windows & \multicolumn{3}{r}{$\phantom{-}0.320$ (0.346), $p=0.355$} & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item 20,000 permutations. Window-level models: 78,713 windows (20,989 before
+the first goal). The pre-first-goal per-match slope requires at least a quarter of
+the match before the first goal, hence the smaller $N$. In the FE model with
+controls, possession enters with coefficient 0.297 (SE 0.023, $p<0.001$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The window-level models show what the trend is made of. Without controls, the
+within estimator gives $-0.52$ (SE 0.17, $p=0.002$). Adding the underdog's score
+difference removes 40\% of it, and adding possession removes a further 15\%,
+leaving $-0.24$ ($p=0.17$). Most decisively, the signature does not exist before
+the first goal. On windows where the score is level by construction, the
+interaction is positive ($+0.32$, $p=0.36$), and so is the per-match slope
+contrast ($g=+0.26$, $p=0.38$).
+
+Table~\ref{tab:gamestate} repeats the decomposition for the positional features,
+on which the raw signal is strongest. Team compactness $\Vdist$ shows a very large
+raw contrast ($-1.31$, $p<10^{-10}$). Unlike $\Vall$, it retains a significant
+component after score and possession are controlled ($-0.58$, SE 0.21,
+$p=0.005$). It does so also when the per-match slopes of the residualised gap are
+compared by permutation ($g=-0.42$, $p=0.041$). Even this component is absent
+before the first goal ($+0.34$, $p=0.32$; with possession, $-0.09$, $p=0.77$).
+On $\Vcom$ and $\Vfast$ the pre-first-goal contrast is significantly
+\emph{positive} ($+0.54$ and $+0.59$, $p<0.05$): while the score is level, the
+underdog's relative coordination in eventual upsets, if anything, rises.
+The natural reading of the $\Vdist$ component is a response to leading that is not linear in the goal
+difference: an underdog ahead late in a match withdraws into a compact block in a
+way that a one-goal lead early on does not induce.
+
+\begin{table}[t]\centering\small
+\caption{Gap trend by feature: raw, controlled, and before the first goal
+(coefficient on Upset $\times\ \tau$, match FE, clustered SE).}\label{tab:gamestate}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+ & Raw & + score + poss. & Residualised slope $g$ & Pre-first-goal\\
+\midrule
+$\Vall$  & $-0.52^{**}$ & $-0.24$ & $-0.10$ & $\phantom{-}0.37$\\
+$\Vdist$ & $-1.31^{***}$ & $-0.58^{**}$ & $-0.42^{*}$ & $\phantom{-}0.34$\\
+$\Vfast$ & $-0.96^{***}$ & $-0.31$ & $-0.06$ & $\phantom{-}0.59^{*}$\\
+$\Vcom$  & $-0.81^{***}$ & $-0.18$ & $\phantom{-}0.02$ & $\phantom{-}0.54^{*}$\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$. Residualised slope: Hedges'
+$g$ for upset vs.\ control per-match slopes of $g$ after partialling score
+difference and possession within match (permutation $p$). The clustering features
+show no raw contrast (Table~\ref{tab:rq5} in Section~\ref{sec:res-rq5}).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+H1, read as an account of what \emph{produces} upsets, is therefore not
+supported. Read as a description of what happens \emph{during} them, it is. The
+two readings are separated by the first goal.
+
+\subsection{RQ2: the break goes against the underdog, not earlier}
+\label{sec:res-rq2}
+
+The change point in the gap comes at similar times in upsets and controls
+(median $\tau^*=0.53$ vs.\ $0.58$; one-sided Mann--Whitney $p=0.54$). What
+differs is its direction. After the break, the underdog's relative $\Psi$
+\emph{falls} in two-thirds of upsets, but rises in 71\% of controls (Fisher
+$p<0.001$). The mean shift is $-0.61$ nats in upsets and $+0.51$ in controls
+(permutation $p<0.001$). The break does not anticipate the decisive goal: its
+timing is unrelated to it (Spearman $\rho=0.01$, $p=0.97$) and precedes it in only
+12 of 30 upsets. RQ2 therefore restates RQ1 as a step rather than a slope. Upsets
+contain a point at which the underdog's coordination becomes relatively more
+redundant, and that point is not an early, underdog-led tipping point of the kind
+H2 describes.
+
+\subsection{RQ3: favourites build up to goals; underdogs do not}
+\label{sec:res-rq3}
+
+Figure~\ref{fig:anchor} and Table~\ref{tab:rq3} report the goal-anchored
+analysis. Pooled over 382 goals in 133 matches, the scoring team's $\Psi(\Vall)$
+rises by $0.60$ nats per minute in the minute before a goal [0.03, 1.19],
+$p=0.047$. Its excess over matched random intervals is $0.65$ [$-0.01$, 1.33],
+$p=0.065$. This is weaker than, but in the direction of, \citet{cheng2025}'s
+attacking-team result for shots. Their mirror-image result for the defending team
+does not replicate. The conceding team shows a dip followed by a late rise, with
+no net departure from baseline ($p=0.69$). On $\Vcv$, both teams' coordination
+rises before goals (scoring $p=0.025$, conceding $p=0.018$), consistent with a
+shared acceleration of play.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.72\textwidth]{fig3_goal_anchored}
+\caption{Goal-anchored $\Psi(\Vall)$, centred on its value 60\,s before the goal;
+match-averaged means with 95\% intervals. Each window is 60\,s long and ends at
+the time shown.}\label{fig:anchor}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{RQ3: pre-goal $\Psi(\Vall)$ slope minus baseline slope (nats/min).}\label{tab:rq3}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+ & Goals & Matches & Mean [95\% CI] & $p$\\
+\midrule
+Scoring team, raw pre-goal slope & 382 & 133 & 0.60 [0.03, 1.19] & 0.047\\
+Scoring team, minus baseline & 382 & 133 & 0.65 [$-0.01$, 1.33] & 0.065\\
+Conceding team, minus baseline & 383 & 133 & 0.13 [$-0.52$, 0.80] & 0.692\\
+\midrule
+Scorer = favourite & 283 & 114 & 0.80 [0.05, 1.54] & 0.039\\
+Scorer = underdog & 99 & 71 & $-0.50$ [$-1.70$, 0.73] & 0.427\\
+Upset decisive goals (underdog scoring) & 29 & 29 & $-0.24$ [$-2.29$, 1.90] & 0.832\\
+\midrule
+Scoring team: upset $-$ control & & & 0.82 & 0.318\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Slopes are averaged within match. $p$: match-level sign-flip permutation
+(20,000 draws), or match-label permutation for the upset--control contrast.
+Baseline: three random 60-s trajectories per goal from the same half, ending at
+least 120\,s from any goal.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The pooled result conceals an asymmetry by who scores. When the favourite scores,
+its coordination builds over the preceding minute (0.80 above baseline,
+$p=0.039$). When the underdog scores there is no build-up ($-0.50$, $p=0.43$), and
+the same is true of the 29 decisive goals of upsets. Underdog goals are not
+markedly more likely than favourite goals to follow a set piece (60\% vs.\ 55\%,
+$p=0.48$) or a counter-attack (5\% vs.\ 3\%), so play type alone does not account
+for the difference. The direct contrast between underdog and favourite goals is
+imprecise, and we read it as suggestive.
+
+\subsection{RQ4: favourites do not disintegrate}
+\label{sec:res-rq4}
+
+Both teams' $\Psi$ declines over the course of every match: coordination becomes
+more redundancy-dominated as play goes on (Figure~\ref{fig:roles};
+$\tau$ coefficients between $-0.65$ and $-1.05$, $p<10^{-8}$ for both roles). The
+favourite's decline is, if anything, \emph{shallower} in upsets ($-0.46$ vs.\
+$-0.91$ nats per match; $g=+0.25$, $p=0.23$). Holding score and possession fixed,
+the favourite's $\Psi$ trends upward relative to controls (Upset $\times\ \tau$
+$=+0.63$, SE 0.26, $p=0.015$). The score coefficients are informative in
+themselves. A favourite's $\Psi$ rises with its goal difference ($+0.09$,
+$p=0.010$), while an underdog's falls ($-0.13$, $p<0.001$): leading underdogs
+become more redundant, leading favourites less so. The disruption coefficient is
+high throughout ($\mathrm{dc}_{ic}\approx0.92$, because both teams' macro states
+follow the ball) and rises over matches. A mixed model finds that it rises less
+steeply in upsets ($-0.007$, SE 0.002, $p<0.001$), but the match-level
+permutation contrast is not significant ($p=0.35$). H4 is rejected: incumbents in
+upsets keep, and on some measures strengthen, their structure.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig2_role_trajectories}
+\caption{Each team's own $\Psi(\Vall)$ by match decile, upsets vs.\ controls;
+means with 95\% intervals.}\label{fig:roles}
+\end{figure}
+
+\subsection{RQ5: the signal is positional, not relational}
+\label{sec:res-rq5}
+
+Figure~\ref{fig:features} and Table~\ref{tab:rq5} repeat the upset--control
+contrast for every feature. The gap trend survives multiplicity control on
+$\Vdist$ ($g=-1.22$, $q<0.001$), $\Vfast$ ($q=0.006$) and $\Vall$ ($q=0.015$), and
+not on $\Vcom$ ($q=0.15$). The clustering features show nothing ($\Vcv$
+$g=+0.08$, $\Vcd$ $g=+0.13$). No feature shows a favourite trend that survives
+correction. H5 is therefore reversed. The mean $|g|$ is smaller on the non-linear
+features than on the linear ones by $0.68$ [0.36, 1.15], $p<0.001$. Given
+Section~3.4, the clustering features may simply be too noisy under
+reconstruction to carry a signal. Trajectory summaries do discriminate upsets.
+The random forest reaches a cross-validated ROC-AUC of $0.78\pm0.01$, against a
+permutation null with mean 0.50 and 95th percentile 0.63 ($p=0.005$), and its
+most important input is the $\Vdist$ gap slope. Given RQ1, this is best read as
+the classifier recognising matches in which the underdog spent long periods ahead.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.72\textwidth]{fig4_by_feature}
+\caption{Upset--control effect sizes (Hedges' $g$) of per-match slopes, by macro
+feature: gap trend and favourite's own trend. $q$: Benjamini--Hochberg adjusted
+permutation $p$ for the gap trend.}\label{fig:features}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{RQ5: gap-trend and favourite-trend contrasts by feature.}\label{tab:rq5}
+\begin{threeparttable}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Gap trend} & \multicolumn{2}{c}{Favourite trend}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Feature & $g$ & $p$ & $q$ & $g$ & $q$\\
+\midrule
+$\Vdist$ & $-1.22$ & $<0.001$ & $<0.001$ & 0.07 & 0.85\\
+$\Vfast$ & $-0.65$ & 0.002 & 0.006 & 0.13 & 0.85\\
+$\Vall$  & $-0.55$ & 0.008 & 0.015 & 0.25 & 0.68\\
+$\Vcom$  & $-0.35$ & 0.098 & 0.147 & 0.03 & 0.85\\
+$\Vcd$   & $\phantom{-}0.13$ & 0.525 & 0.631 & $-0.08$ & 0.85\\
+$\Vcv$   & $\phantom{-}0.08$ & 0.671 & 0.671 & 0.30 & 0.68\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Hedges' $g$ for upsets minus controls of per-match slopes; $p$ from 20,000
+match-label permutations; $q$ Benjamini--Hochberg across the six features.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =====================================================================
+\section{Robustness}
+\label{sec:robust}
+
+\emph{Specification curve.} Following the plan and \citet{simonsohn2020}, we
+enumerate 324 specifications. They cross three features ($\Vall$, $\Vcv$, $\Vcd$),
+six window/neighbour configurations ($W\in\{30,60,90\}$ at $k=4$;
+$k\in\{3,7,10\}$ at $W=60$), two samples (all periods, regulation only), three
+outlier rules (none, trimming windows with $|z|>4$, dropping red-card matches),
+and three slope summaries (OLS, Theil--Sen, late-minus-early). For the primary
+feature, 97 of 108 specifications reach two-sided $p<0.05$ (2,000 permutations
+each; median $g=-0.65$; Figure~\ref{fig:spec}). For the two clustering features,
+none of 216 specifications is significant.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig5_spec_curve}
+\caption{Specification curves for the upset--control difference in the gap
+trend, by feature, each over 108 specifications sorted by effect
+size.}\label{fig:spec}
+\end{figure}
+
+\emph{Window length and neighbours.} On $\Vall$ with OLS slopes, the contrast is
+$g=-0.52$ to $-0.66$ with $p\le0.011$ for every configuration with $W\ge60$, and
+$g=-0.24$ ($p=0.26$) at $W=30$, where the estimator has only 29 samples per
+window.
+
+\emph{Placebo.} Under 1,000 random reassignments of the upset label, Hedges' $g$
+for the primary contrast is centred at 0.00 with SD 0.21. The observed $-0.55$ is
+matched or exceeded in absolute value by 1.3\% of draws. The plan proposed a
+placebo on ``fake treatment years'', which has no analogue in a pooled tournament
+sample; label permutation is the appropriate substitute.
+
+\emph{Robustness of the decomposition.} The conclusion that the raw signature
+follows the score rests on two independent pieces of evidence. Controls for the
+score attenuate it. The pre-first-goal sample uses no controls at all, and in it
+the signature is absent. The latter has fewer windows (21{,}000 of 79{,}000), and
+its confidence interval does not exclude a negative effect of the raw size.
+Its point estimate is, however, positive on all four positional and composite
+features (significantly so on $\Vcom$ and $\Vfast$, $p<0.05$) and close to zero on
+the two clustering features.
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What the trajectories say about asymmetric competition}
+
+The process view of giant killing predicts two things a within-match design can
+see: challengers consolidate and incumbents disintegrate. The first is there,
+robustly, in the raw data. The second is not, even in the raw data. What
+separates a process account from a contest-theoretic one is timing. Consolidation
+is absent while the score is level and appears once the underdog leads. On team
+compactness it is stronger than a linear score control can absorb. That is the
+signature of a state-contingent strategy: a leader that reduces variance by
+withdrawing into a compact, redundancy-dominated structure, increasingly so as
+time runs out. The general point applies to any outcome-defined natural experiment
+in sport. Conditioning on the result conditions on a path, and within-match
+dynamics along that path are endogenous to it.
+
+The goal-anchored asymmetry points the same way. In the minute before favourites
+score, they show a rise in team-level predictive structure, the signature of
+organised attacking pressure. Before underdogs score, including when they score
+the goal that wins an upset, there is none. In AMC terms, underdog goals do not
+come from building a coordination advantage the favourite fails to perceive. They
+come from discrete actions that require no collective superiority in the moments
+before them, the analogue of the selective attacks \citet{chenhambrick1995}
+found to distinguish small firms. Combined with RQ4, the incumbent is not trapped
+by its own rigidity. It keeps its structure, and it loses because the challenger
+converts an opportunity and then defends the lead effectively.
+
+\subsection{Limitations}
+
+Five limitations bound these conclusions. (i) Thirty upsets give limited power,
+particularly for the pre-first-goal and goal-anchored contrasts. The research
+plan's expansion toward 150 upsets, particularly from domestic cups, remains the
+first priority, but open data with 360 frames for such competitions do not yet
+exist. (ii) Tracking is reconstructed from broadcast frames. Slots are anonymous,
+interpolation is linear, and off-camera error is substantial
+\citep[about 7\,m in][]{penn2023}. The failure of the clustering features to
+replicate \citet{cheng2025} suggests that reconstruction error is binding for
+relational features. Cross-validation against a learned imputer
+\citep{everett2023} is the natural next step. (iii) Whole-minus-sum $\Psi$
+double-counts redundancy and sits far below zero on linear features. The
+within-match difference removes the floor, but a synergy measure based on
+integrated information decomposition would be preferable. (iv) The sample is
+dominated by international tournaments. (v) The upset definition and the control
+matching are inherited from the pilot, and we do not re-estimate them.
+
+\subsection{Relation to the pilot}
+
+The pilot's exploratory gap-trend result was estimated on a reconstruction with
+the defects documented in Table~\ref{tab:audit}. On the corrected reconstruction
+it replicates, with a slightly larger effect. This paper adds the decomposition
+that changes its interpretation: the trend is a feature of how upsets unfold
+after the underdog scores, not evidence of how underdogs make them happen. The
+reconstruction audit should be applied to any work that builds tracking from
+StatsBomb 360 freeze frames.
+
+% =====================================================================
+\section{Conclusion}
+
+Giant killings are rare and memorable, and their explanation tends to be
+narrative. Within-match information-theoretic measures of coordination allow
+narrative claims about process to be tested. Underdogs that win do consolidate,
+but they do so after taking the lead, not in order to take it. Favourites that lose
+do not fall apart. Favourites score after building pressure, and underdogs score
+without it. For the economics of asymmetric competition, this suggests modelling
+upsets as opportunity conversion followed by state-contingent defence against an
+incumbent whose structural advantage remains intact, rather than as the outcome
+of a superior challenger process.
+
+\section*{Data and code availability}
+StatsBomb open data are available from the Hudl/StatsBomb open-data repository.
+All code needed to reproduce the reconstruction audit, the $\Psi$ series, every
+table and every figure is in \texttt{src/within\_match.py},
+\texttt{src/within\_match\_stats.py} and \texttt{src/within\_match\_figures.py}
+of the replication repository.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

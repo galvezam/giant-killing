@@ -1,0 +1,26 @@
+                            mean          50%          min          max
+match_id             3886405.934  3893796.000  3764440.000  4020005.000
+frames                  3088.474     3089.000        0.000     4113.000
+actor_ne_possession        0.178        0.171        0.000        0.301
+jitter_pilot              19.615       19.309       10.538       30.914
+jitter_fixed               8.039        7.934        4.461       12.034
+ht_overlap_sec           217.526      184.000        4.000      843.000
+[Parallel(n_jobs=7)]: Using backend LokyBackend with 7 concurrent workers.
+[compute] 137 matches on 7 workers
+[Parallel(n_jobs=7)]: Done   4 tasks      | elapsed:   50.7s
+[Parallel(n_jobs=7)]: Done  58 tasks      | elapsed: 10.4min
+[Parallel(n_jobs=7)]: Done 137 out of 137 | elapsed: 24.2min finished
+status
+ok        136
+no_360      1
+[compute] done in 24.2 min
+[stats] 136 matches, 30 upsets; 970,728 main rows, 1,176,948 anchor rows, 812,970 sens rows
+[stats] RQ1
+[stats] RQ2
+[stats] RQ3
+[stats] RQ4
+[stats] RQ5
+[stats] robustness
+[stats] Cheng possession check
+[stats] wrote /Users/matt.galvez/vanderbilt/giant-killing/src/data/within_match/results
+/opt/homebrew/Cellar/python@3.12/3.12.7_1/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python: can't open file '/private/tmp/claude-501/s/800106336940/scratchpad/vdist.py': [Errno 2] No such file or directory

@@ -1,0 +1,207 @@
+\begin{thebibliography}{25}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Benjamini and Hochberg(1995)}]{bh1995}
+\bibinfo{author}{Benjamini, Y.}, \bibinfo{author}{Hochberg, Y.},
+  \bibinfo{year}{1995}.
+\newblock \bibinfo{title}{Controlling the false discovery rate: a practical and
+  powerful approach to multiple testing}.
+\newblock \bibinfo{journal}{Journal of the Royal Statistical Society: Series B
+  (Methodological)} \bibinfo{volume}{57}, \bibinfo{pages}{289--300}.
+%Type = Article
+\bibitem[{Brocas and Carrillo(2004)}]{brocascarrillo2004}
+\bibinfo{author}{Brocas, I.}, \bibinfo{author}{Carrillo, J.D.},
+  \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{Do the ``three-point victory'' and ``golden goal''
+  rules make soccer more exciting?}
+\newblock \bibinfo{journal}{Journal of Sports Economics} \bibinfo{volume}{5},
+  \bibinfo{pages}{169--185}.
+%Type = Article
+\bibitem[{Cabral(2003)}]{cabral2003}
+\bibinfo{author}{Cabral, L.M.B.}, \bibinfo{year}{2003}.
+\newblock \bibinfo{title}{{R\&D} competition when firms choose variance}.
+\newblock \bibinfo{journal}{Journal of Economics \& Management Strategy}
+  \bibinfo{volume}{12}, \bibinfo{pages}{139--150}.
+%Type = Article
+\bibitem[{Caves and Porter(1977)}]{cavesporter1977}
+\bibinfo{author}{Caves, R.E.}, \bibinfo{author}{Porter, M.E.},
+  \bibinfo{year}{1977}.
+\newblock \bibinfo{title}{From entry barriers to mobility barriers: conjectural
+  decisions and contrived deterrence to new competition}.
+\newblock \bibinfo{journal}{Quarterly Journal of Economics}
+  \bibinfo{volume}{91}, \bibinfo{pages}{241--262}.
+%Type = Article
+\bibitem[{Chen(1996)}]{chen1996}
+\bibinfo{author}{Chen, M.J.}, \bibinfo{year}{1996}.
+\newblock \bibinfo{title}{Competitor analysis and interfirm rivalry: toward a
+  theoretical integration}.
+\newblock \bibinfo{journal}{Academy of Management Review} \bibinfo{volume}{21},
+  \bibinfo{pages}{100--134}.
+%Type = Article
+\bibitem[{Chen and Hambrick(1995)}]{chenhambrick1995}
+\bibinfo{author}{Chen, M.J.}, \bibinfo{author}{Hambrick, D.C.},
+  \bibinfo{year}{1995}.
+\newblock \bibinfo{title}{Speed, stealth, and selective attack: how small firms
+  differ from large firms in competitive behavior}.
+\newblock \bibinfo{journal}{Academy of Management Journal}
+  \bibinfo{volume}{38}, \bibinfo{pages}{453--482}.
+%Type = Article
+\bibitem[{Chen and Miller(2012)}]{chenmiller2012}
+\bibinfo{author}{Chen, M.J.}, \bibinfo{author}{Miller, D.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Competitive dynamics: themes, trends, and a
+  prospective research platform}.
+\newblock \bibinfo{journal}{Academy of Management Annals} \bibinfo{volume}{6},
+  \bibinfo{pages}{135--210}.
+%Type = Article
+\bibitem[{Chen and Miller(2015)}]{chenmiller2015}
+\bibinfo{author}{Chen, M.J.}, \bibinfo{author}{Miller, D.},
+  \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Reconceptualizing competitive dynamics: a
+  multidimensional framework}.
+\newblock \bibinfo{journal}{Strategic Management Journal} \bibinfo{volume}{36},
+  \bibinfo{pages}{758--775}.
+%Type = Article
+\bibitem[{Chen et~al.(2007)Chen, Su and Tsai}]{chensutsai2007}
+\bibinfo{author}{Chen, M.J.}, \bibinfo{author}{Su, K.H.},
+  \bibinfo{author}{Tsai, W.}, \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Competitive tension: the
+  awareness--motivation--capability perspective}.
+\newblock \bibinfo{journal}{Academy of Management Journal}
+  \bibinfo{volume}{50}, \bibinfo{pages}{101--118}.
+%Type = Article
+\bibitem[{Cheng et~al.(2025)Cheng, Chang and Doya}]{cheng2025}
+\bibinfo{author}{Cheng, Y.S.}, \bibinfo{author}{Chang, A.Y.C.},
+  \bibinfo{author}{Doya, K.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Information-theoretical analysis of team dynamics in
+  football matches}.
+\newblock \bibinfo{journal}{Entropy} \bibinfo{volume}{27},
+  \bibinfo{pages}{224}.
+%Type = Book
+\bibitem[{Dobson and Goddard(2011)}]{dobsongoddard2011}
+\bibinfo{author}{Dobson, S.}, \bibinfo{author}{Goddard, J.},
+  \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{The Economics of Football}.
+\newblock \bibinfo{edition}{2nd} ed., \bibinfo{publisher}{Cambridge University
+  Press}, \bibinfo{address}{Cambridge}.
+%Type = Inproceedings
+\bibitem[{Everett et~al.(2023)Everett, Beal, Matthews, Early, Norman and
+  Ramchurn}]{everett2023}
+\bibinfo{author}{Everett, G.}, \bibinfo{author}{Beal, R.J.},
+  \bibinfo{author}{Matthews, T.}, \bibinfo{author}{Early, J.},
+  \bibinfo{author}{Norman, T.J.}, \bibinfo{author}{Ramchurn, S.D.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Inferring player location in sports matches:
+  multi-agent spatial imputation from limited observations}, in:
+  \bibinfo{booktitle}{Proceedings of the 22nd International Conference on
+  Autonomous Agents and Multiagent Systems (AAMAS)}.
+%Type = Article
+\bibitem[{Kahn(2000)}]{kahn2000}
+\bibinfo{author}{Kahn, L.M.}, \bibinfo{year}{2000}.
+\newblock \bibinfo{title}{The sports business as a labor market laboratory}.
+\newblock \bibinfo{journal}{Journal of Economic Perspectives}
+  \bibinfo{volume}{14}, \bibinfo{pages}{75--94}.
+%Type = Article
+\bibitem[{Killick et~al.(2012)Killick, Fearnhead and Eckley}]{killick2012}
+\bibinfo{author}{Killick, R.}, \bibinfo{author}{Fearnhead, P.},
+  \bibinfo{author}{Eckley, I.A.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Optimal detection of changepoints with a linear
+  computational cost}.
+\newblock \bibinfo{journal}{Journal of the American Statistical Association}
+  \bibinfo{volume}{107}, \bibinfo{pages}{1590--1598}.
+%Type = Article
+\bibitem[{Kraskov et~al.(2004)Kraskov, St{\"o}gbauer and
+  Grassberger}]{kraskov2004}
+\bibinfo{author}{Kraskov, A.}, \bibinfo{author}{St{\"o}gbauer, H.},
+  \bibinfo{author}{Grassberger, P.}, \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{Estimating mutual information}.
+\newblock \bibinfo{journal}{Physical Review E} \bibinfo{volume}{69},
+  \bibinfo{pages}{066138}.
+%Type = Article
+\bibitem[{Lazear and Rosen(1981)}]{lazearrosen1981}
+\bibinfo{author}{Lazear, E.P.}, \bibinfo{author}{Rosen, S.},
+  \bibinfo{year}{1981}.
+\newblock \bibinfo{title}{Rank-order tournaments as optimum labor contracts}.
+\newblock \bibinfo{journal}{Journal of Political Economy} \bibinfo{volume}{89},
+  \bibinfo{pages}{841--864}.
+%Type = Article
+\bibitem[{Linfoot(1957)}]{linfoot1957}
+\bibinfo{author}{Linfoot, E.H.}, \bibinfo{year}{1957}.
+\newblock \bibinfo{title}{An informational measure of correlation}.
+\newblock \bibinfo{journal}{Information and Control} \bibinfo{volume}{1},
+  \bibinfo{pages}{85--89}.
+%Type = Article
+\bibitem[{Moschini(2010)}]{moschini2010}
+\bibinfo{author}{Moschini, G.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Incentives and outcomes in a strategic setting: the
+  3-points-for-a-win system in soccer}.
+\newblock \bibinfo{journal}{Economic Inquiry} \bibinfo{volume}{48},
+  \bibinfo{pages}{65--79}.
+%Type = Article
+\bibitem[{Onnela et~al.(2005)Onnela, Saram{\"a}ki, Kert{\'e}sz and
+  Kaski}]{onnela2005}
+\bibinfo{author}{Onnela, J.P.}, \bibinfo{author}{Saram{\"a}ki, J.},
+  \bibinfo{author}{Kert{\'e}sz, J.}, \bibinfo{author}{Kaski, K.},
+  \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{Intensity and coherence of motifs in weighted complex
+  networks}.
+\newblock \bibinfo{journal}{Physical Review E} \bibinfo{volume}{71},
+  \bibinfo{pages}{065103}.
+%Type = Misc
+\bibitem[{Penn et~al.(2023)Penn, Donnelly and Bhatt}]{penn2023}
+\bibinfo{author}{Penn, M.J.}, \bibinfo{author}{Donnelly, C.A.},
+  \bibinfo{author}{Bhatt, S.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Continuous football player tracking from discrete
+  broadcast data}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2311.14642}.
+%Type = Article
+\bibitem[{Rosas et~al.(2020)Rosas, Mediano, Jensen, Seth, Barrett,
+  Carhart-Harris and Bor}]{rosas2020}
+\bibinfo{author}{Rosas, F.E.}, \bibinfo{author}{Mediano, P.A.M.},
+  \bibinfo{author}{Jensen, H.J.}, \bibinfo{author}{Seth, A.K.},
+  \bibinfo{author}{Barrett, A.B.}, \bibinfo{author}{Carhart-Harris, R.L.},
+  \bibinfo{author}{Bor, D.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Reconciling emergences: an information-theoretic
+  approach to identify causal emergence in multivariate data}.
+\newblock \bibinfo{journal}{PLoS Computational Biology} \bibinfo{volume}{16},
+  \bibinfo{pages}{e1008289}.
+%Type = Article
+\bibitem[{Simonsohn et~al.(2020)Simonsohn, Simmons and Nelson}]{simonsohn2020}
+\bibinfo{author}{Simonsohn, U.}, \bibinfo{author}{Simmons, J.P.},
+  \bibinfo{author}{Nelson, L.D.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Specification curve analysis}.
+\newblock \bibinfo{journal}{Nature Human Behaviour} \bibinfo{volume}{4},
+  \bibinfo{pages}{1208--1214}.
+%Type = Misc
+\bibitem[{{StatsBomb}(2024)}]{statsbomb}
+\bibinfo{author}{{StatsBomb}}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{StatsBomb} open data}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/hudl/open-data}}.
+\newblock \bibinfo{note}{Accessed December 2026}.
+%Type = Article
+\bibitem[{Szymanski(2003)}]{szymanski2003}
+\bibinfo{author}{Szymanski, S.}, \bibinfo{year}{2003}.
+\newblock \bibinfo{title}{The economic design of sporting contests}.
+\newblock \bibinfo{journal}{Journal of Economic Literature}
+  \bibinfo{volume}{41}, \bibinfo{pages}{1137--1187}.
+%Type = Book
+\bibitem[{Yoffie and Kwak(2001)}]{yoffiekwak2001}
+\bibinfo{author}{Yoffie, D.B.}, \bibinfo{author}{Kwak, M.},
+  \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Judo Strategy: Turning Your Competitors' Strength to
+  Your Advantage}.
+\newblock \bibinfo{publisher}{Harvard Business School Press},
+  \bibinfo{address}{Boston}.
+
+\end{thebibliography}
